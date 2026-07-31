@@ -1,20 +1,21 @@
 #!/bin/bash
+set -e
 
-INSTALL_PROTOC=$PWD/scripts/install_protoc.sh
-MODELS_DIR=$PWD/third_party/models
+INSTALL_PROTOC="$PWD/scripts/install_protoc.sh"
+MODELS_DIR="$PWD/third_party/models"
 
-PYTHON=python
+PYTHON="python"
 
-if [ $# -eq 1 ]; then
-  PYTHON=$1
+if [ "$#" -eq 1 ]; then
+  PYTHON="$1"
 fi
 
-echo $PYTHON
+echo "$PYTHON"
 
 # install protoc
 echo "Downloading protoc"
-source $INSTALL_PROTOC
-PROTOC=$PWD/data/protoc/bin/protoc
+source "$INSTALL_PROTOC"
+PROTOC="$PWD/data/protoc/bin/protoc"
 
 # install tensorflow models
 git submodule update --init
