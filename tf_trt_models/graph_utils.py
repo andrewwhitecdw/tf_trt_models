@@ -17,8 +17,6 @@ def make_relu6(output_name, input_name, const6_name='const6'):
             tf_y1 = tf.nn.relu(tf_x, name='relu1')
             tf_y2 = tf.nn.relu(tf.subtract(tf_x, tf_6, name='sub1'), name='relu2')
 
-            #tf_y = tf.nn.relu(tf.subtract(tf_6, tf.nn.relu(tf_x, name='relu1'), name='sub'), name='relu2')
-        #tf_y = tf.subtract(tf_6, tf_y, name=output_name)
         tf_y = tf.subtract(tf_y1, tf_y2, name=output_name)
         
     graph_def = graph.as_graph_def()
