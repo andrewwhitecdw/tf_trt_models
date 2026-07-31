@@ -11,7 +11,6 @@ import nets.vgg
 
 import os
 import subprocess
-import tarfile
 
 import tensorflow as tf
 import tensorflow.contrib.slim as slim
@@ -145,9 +144,6 @@ def download_classification_checkpoint(model, output_dir='.'):
     :return checkpoint_path:  path to the checkpoint file containing trained model params
     :rtype string
     """
-    global NETS, input_name, output_name
-    checkpoint_path = ''
-
     if not os.path.exists(output_dir):
       os.makedirs(output_dir)
 
@@ -157,11 +153,11 @@ def download_classification_checkpoint(model, output_dir='.'):
 
     modeltar_path = os.path.join(output_dir, os.path.basename(NETS[model].url))
     if not os.path.isfile(modeltar_path):
-        subprocess.call(['wget', '--no-check-certificate', NETS[model].url, '-O', modeltar_path])
+        subprocess.check_call(['wget', '--no-check-certificate', NETS[model].url, '-O', modeltar_path])
      
     checkpoint_path = os.path.join(modeldir_path, NETS[model].checkpoint_name)
     if not os.path.isfile(checkpoint_path):
-        subprocess.call(['tar', '-xzf', modeltar_path, '-C', modeldir_path])
+        subprocess.check_call(['tar', '-xzf', modeltar_path, '-C', modeldir_path])
 
     return checkpoint_path
 
@@ -185,8 +181,6 @@ def build_classification_graph(model, checkpoint, num_classes):
     :returns: the TensorRT compatible frozen graph
     :rtype: a tensorflow.GraphDef
     """
-    global NETS, input_name, output_name
-
     net = NETS[model]
     tf_config = tf.ConfigProto()
     tf_config.gpu_options.allow_growth = True
