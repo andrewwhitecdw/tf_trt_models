@@ -146,6 +146,10 @@ def download_classification_checkpoint(model, output_dir='.'):
     :rtype string
     """
     global NETS, input_name, output_name
+
+    if model not in NETS:
+        raise ValueError('Unknown model: {}'.format(model))
+
     checkpoint_path = ''
 
     if not os.path.exists(output_dir):
