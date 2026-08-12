@@ -15,5 +15,5 @@ else
   exit 1;
 fi
 wget --no-check-certificate ${BASE_URL}${filename}
-unzip ${filename}
+unzip -o ${filename}
 popd
