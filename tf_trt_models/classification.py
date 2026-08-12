@@ -11,7 +11,6 @@ import nets.vgg
 
 import os
 import subprocess
-import tarfile
 
 import tensorflow as tf
 import tensorflow.contrib.slim as slim
